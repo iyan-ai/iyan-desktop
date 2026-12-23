@@ -31,7 +31,7 @@ curl -fsSL https://github.com/iyan-ai/iyan-desktop/releases/latest/download/iYan
 
 Keep nothing else in that folder: an update replaces it as a whole, and is not
 installed by itself when the folder holds other files. The Linux download has
-Developer mode and the browser.
+Developer mode, the browser and, in an X11 session, computer control.
 
 ### Windows and phones
 
@@ -51,7 +51,8 @@ Apple's App Sandbox does not allow in a Mac App Store app:
 - **Computer control**: mouse, keyboard and screen, after you allow it in
   System Settings (Accessibility and Screen Recording).
 
-Each of these is off by default and is turned on per conversation.
+The browser is beside the chat from the start, and can be turned off. Developer
+mode and computer control are off by default and are turned on per conversation.
 
 Do not keep both copies: remove the Mac App Store or TestFlight copy before
 installing this one, since both carry the same identifier.
