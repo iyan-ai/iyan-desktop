@@ -10,9 +10,30 @@ source code.
 | System | File |
 | --- | --- |
 | macOS 12 or later (Apple silicon and Intel) | [iYan-macos.dmg](https://github.com/iyan-ai/iyan-desktop/releases/latest/download/iYan-macos.dmg) |
+| Linux, 64-bit Intel or AMD (Ubuntu 24.04 or as recent) | [iYan-linux-x64.tar.gz](https://github.com/iyan-ai/iyan-desktop/releases/latest/download/iYan-linux-x64.tar.gz) |
+
+### macOS
 
 Open the disk image and drag iYan into Applications. The app is signed by
 PontSys Inc. (Apple Developer ID, team `23H46BMB5M`) and notarized by Apple.
+
+### Linux
+
+The app needs glibc 2.38 or later, GTK 3 and libsecret, which Ubuntu 24.04 and
+other desktops of the same age have. Unpack the archive in a folder of its own
+and start `iyan`:
+
+```sh
+mkdir -p ~/Apps/iYan
+curl -fsSL https://github.com/iyan-ai/iyan-desktop/releases/latest/download/iYan-linux-x64.tar.gz | tar -xz -C ~/Apps/iYan
+~/Apps/iYan/iyan
+```
+
+Keep nothing else in that folder: an update replaces it as a whole, and is not
+installed by itself when the folder holds other files. The Linux download has
+Developer mode and the browser.
+
+### Windows and phones
 
 iYan is also on the Mac App Store, the App Store, the Microsoft Store and
 Google Play: every download is listed on
@@ -40,10 +61,12 @@ installing this one, since both carry the same identifier.
 The app checks this repository for a newer release, at most every six hours,
 and offers it in a banner and in Profile. Nothing is installed without your
 click. Before replacing itself, the app checks the SHA-256 checksum of the
-download, that the update is signed with the Developer ID of PontSys Inc., and
-that macOS accepts it (notarization). On the Mac it also refuses an app that is
-not the version of the release, or not newer than the installed one. The check
-sends no account data: it is one anonymous request to GitHub.
+download. On the Mac it also checks that the update is signed with the
+Developer ID of PontSys Inc., and that macOS accepts it (notarization), and
+refuses an app that is not the version of the release, or not newer than the
+installed one. The Linux archive carries no signature: its checksum comes from
+the same release. The check sends no account data: it is one anonymous request
+to GitHub.
 
 ## Verify a download yourself
 
@@ -55,6 +78,9 @@ spctl --assess --type open --context context:primary-signature -v iYan-macos.dmg
 ```
 
 The last command answers `accepted` and `source=Notarized Developer ID`.
+
+On Linux, download `iYan-linux-x64.tar.gz` and `SHA256SUMS` the same way, then
+run `sha256sum -c SHA256SUMS --ignore-missing`.
 
 ## Help
 
