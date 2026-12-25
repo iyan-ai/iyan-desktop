@@ -72,7 +72,7 @@ installing this one, since both carry the same identifier.
 
 ## Updates
 
-The app checks this repository for a newer release, at most every six hours,
+The app checks this repository for a newer release, about once an hour,
 and offers it in a banner and in Profile. Nothing is installed without your
 click. Before replacing itself, the app checks the SHA-256 checksum of the
 download. On the Mac it also checks that the update is signed with the
