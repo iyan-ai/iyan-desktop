@@ -10,7 +10,8 @@ source code.
 | System | File |
 | --- | --- |
 | macOS 12 or later (Apple silicon and Intel) | [iYan-macos.dmg](https://github.com/iyan-ai/iyan-desktop/releases/latest/download/iYan-macos.dmg) |
-| Linux, 64-bit Intel or AMD (Ubuntu 24.04 or as recent) | [iYan-linux-x64.tar.gz](https://github.com/iyan-ai/iyan-desktop/releases/latest/download/iYan-linux-x64.tar.gz) |
+| Ubuntu 22.04 or later, Debian 12 or later, and systems made from them, 64-bit Intel or AMD | [iYan-linux-x64.deb](https://github.com/iyan-ai/iyan-desktop/releases/latest/download/iYan-linux-x64.deb) |
+| Other Linux, 64-bit Intel or AMD (as recent as Ubuntu 24.04) | [iYan-linux-x64.tar.gz](https://github.com/iyan-ai/iyan-desktop/releases/latest/download/iYan-linux-x64.tar.gz) |
 
 ### macOS
 
@@ -19,8 +20,20 @@ PontSys Inc. (Apple Developer ID, team `23H46BMB5M`) and notarized by Apple.
 
 ### Linux
 
-The app needs glibc 2.38 or later, GTK 3 and libsecret, which Ubuntu 24.04 and
-other desktops of the same age have. Unpack the archive in a folder of its own
+On Ubuntu, Debian and systems made from them, open the `.deb` file with the
+software centre, or:
+
+```sh
+curl -fsSLO https://github.com/iyan-ai/iyan-desktop/releases/latest/download/iYan-linux-x64.deb
+sudo apt install ./iYan-linux-x64.deb
+```
+
+iYan is then in the menu of applications, and `iyan` starts it from a terminal.
+`sudo apt remove iyan` removes it. To move to a newer version, download the
+new `.deb` file and install it the same way.
+
+On another Linux, use the archive. It needs glibc 2.38 or later, GTK 3 and
+libsecret, which desktops as recent as Ubuntu 24.04 have. Unpack the archive in a folder of its own
 and start `iyan`:
 
 ```sh
@@ -65,8 +78,8 @@ click. Before replacing itself, the app checks the SHA-256 checksum of the
 download. On the Mac it also checks that the update is signed with the
 Developer ID of PontSys Inc., and that macOS accepts it (notarization), and
 refuses an app that is not the version of the release, or not newer than the
-installed one. The Linux archive carries no signature: its checksum comes from
-the same release. The check sends no account data: it is one anonymous request
+installed one. The Linux downloads carry no signature: their checksums come
+from the same release. The check sends no account data: it is one anonymous request
 to GitHub.
 
 ## Verify a download yourself
@@ -80,7 +93,7 @@ spctl --assess --type open --context context:primary-signature -v iYan-macos.dmg
 
 The last command answers `accepted` and `source=Notarized Developer ID`.
 
-On Linux, download `iYan-linux-x64.tar.gz` and `SHA256SUMS` the same way, then
+On Linux, download the `.deb` file or the archive and `SHA256SUMS` the same way, then
 run `sha256sum -c SHA256SUMS --ignore-missing`.
 
 ## Help
