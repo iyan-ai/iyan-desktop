@@ -12,6 +12,7 @@ source code.
 | macOS 12 or later (Apple silicon and Intel) | [iYan-macos.dmg](https://github.com/iyan-ai/iyan-desktop/releases/latest/download/iYan-macos.dmg) |
 | Ubuntu 22.04+, Debian 12+, Linux Mint 21+ (64-bit Intel or AMD) | [iYan-linux-x64.deb](https://github.com/iyan-ai/iyan-desktop/releases/latest/download/iYan-linux-x64.deb) |
 | Other Linux systems (64-bit Intel or AMD) | [iYan-linux-x64.tar.gz](https://github.com/iyan-ai/iyan-desktop/releases/latest/download/iYan-linux-x64.tar.gz) |
+| Windows 10 and 11 (64-bit Intel or AMD), without the Microsoft Store | [iYan-windows-x64-setup.exe](https://github.com/iyan-ai/iyan-desktop/releases/latest/download/iYan-windows-x64-setup.exe) |
 
 ### macOS
 
@@ -65,7 +66,18 @@ the folder.
 Both Linux downloads have Developer mode, the browser and, in an X11 session,
 computer control.
 
-### Windows and phones
+### Windows
+
+Windows 10 or 11, 64 bits. The simplest is the Microsoft Store: it installs iYan
+and keeps it up to date.
+
+Without the Store, download `iYan-windows-x64-setup.exe` and open it: it
+installs iYan for you only, with no administrator rights. This installer is not
+signed yet: Windows may show "Windows protected your PC". Check the file against
+`SHA256SUMS`, then choose *More info*, *Run anyway*. iYan tells you when a new
+version is out and downloads its installer; you open it.
+
+### Phones and stores
 
 iYan is also on the Mac App Store, the App Store, the Microsoft Store and
 Google Play: every download is listed on
